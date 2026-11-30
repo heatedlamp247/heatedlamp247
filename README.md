@@ -6,7 +6,7 @@
 
 [![GitHub](https://img.shields.io/badge/GitHub-heatedlamp247-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/heatedlamp247)
 [![Instagram](https://img.shields.io/badge/Instagram-jaredo__o-E4405F?style=for-the-badge&logo=instagram&logoColor=white)](https://www.instagram.com/jaredo__o/)
-[![Website](https://img.shields.io/badge/Website-Visit-E8102F?style=for-the-badge&logo=googlechrome&logoColor=white)](#)
+[![Website](https://img.shields.io/badge/Website-Visit-E8102F?style=for-the-badge&logo=googlechrome&logoColor=white)](https://jareds-portfolio-website.vercel.app/)
 
 </div>
 
