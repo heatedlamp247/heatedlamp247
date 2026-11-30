@@ -2,7 +2,7 @@
 
 # 👋 Hi, I'm Jared
 
-**Computer engineering student · IT & systems enthusiast · building things to learn how they work**
+**Computer engineering student at {redacted}**
 
 [![GitHub](https://img.shields.io/badge/GitHub-heatedlamp247-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/heatedlamp247)
 [![Instagram](https://img.shields.io/badge/Instagram-jaredo__o-E4405F?style=for-the-badge&logo=instagram&logoColor=white)](https://www.instagram.com/jaredo__o/)
@@ -14,19 +14,18 @@
 
 ## 🙋 About Me
 
-> [!NOTE]
-> *Placeholder: write a few sentences about yourself here: who you are, what you're studying, what you're interested in, and what you're working toward.*
+> *I'm Jared, a computer engineering student currently enrolled at [redacted] to complete my general education credits. Check out some of my work through my website as well as my github.*
 
-- 🎓 *Placeholder: school / program*
-- 🔭 *Placeholder: what I'm currently working on*
-- 🌱 *Placeholder: what I'm learning next*
-- ⚡ *Placeholder: a fun fact*
+- 🎓 *Computer Engineering at {redacted}*
+- 🔭 *what I'm currently working on: website portfolio*
+- 🌱 *what I'm learning next: Idk...*
+- ⚡ *a fun fact: persona is peak*
 
 ---
 
 ## 🖥️ This Repo: My Portfolio Website
 
-My personal site is set up like a **retro desktop**: a boot screen, app-style windows, and a music player that plays the whole time you browse.
+My personal site is set up to have a **main window** act as the menu for the other "sections" with the relevant information as well as a music player 🎹 that also changes the background and theme of the whole website based on the song. 
 
 <table>
   <tr>
@@ -46,8 +45,7 @@ My personal site is set up like a **retro desktop**: a boot screen, app-style wi
 
 **🛠️ How I Built It**
 - 🎨 **Designed in Figma**: colors, fonts and components come from my own style guide
-- 🧱 **Plain HTML, CSS & JavaScript**, no frameworks
-- 🤖 Built with help from **OpenAI Codex**
+- 🧱 **Plain HTML, CSS & JavaScript**, no frameworks 
 - 🐍 **Python test server** (`serve.py`) that supports skipping around in audio and video
 - ⚡ **PowerShell scripts** (`add-song.ps1` / `remove-song.ps1`) to add or remove songs in one step (uses ffmpeg to prep videos)
 - 🔤 Font: [Sora](https://fonts.google.com/specimen/Sora)
@@ -83,14 +81,8 @@ Then open **http://localhost:8000**. To test on a phone on the same Wi-Fi, use `
 | :---: | :--- | :--- | :--- |
 | 💻 | **[Active Directory Home Lab](https://github.com/heatedlamp247/activedir)** | A virtual Windows domain with a domain controller and client, DHCP/DNS/NAT, and 1,000 users created by script | Windows Server 2019 · Windows 10 · VirtualBox · PowerShell |
 | 🗃️ | **[Samba File Share](https://github.com/heatedlamp247/Samba-file-share)** | Sharing files between Ubuntu Server and a Windows client on an internal network, with edits syncing both ways | Ubuntu Server · Samba · SSH · VirtualBox |
-| 🌐 | **[Portfolio Website](https://github.com/heatedlamp247/heatedlamp247)** | This repo! A retro desktop-style personal site with a music player | HTML · CSS · JavaScript |
+| 🌐 | **[Portfolio Website](https://github.com/heatedlamp247/heatedlamp247)** | (This repo) A personal portfolio site with a music player | HTML · CSS · JavaScript |
 
 ---
 
 <div align="center">
-
-🎶 *Music, videos and artwork on the site belong to their respective owners. Credits are listed in the site's About and Playlist panels.*
-
-⭐ *Thanks for stopping by!* ⭐
-
-</div>
