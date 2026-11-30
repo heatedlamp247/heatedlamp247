@@ -17,8 +17,8 @@
 > *I'm Jared, a computer engineering student currently enrolled at [redacted] to complete my general education credits. Check out some of my work through my website as well as my github.*
 
 - 🎓 *Computer Engineering at {redacted}*
-- 🔭 *what I'm currently working on: website portfolio*
-- 🌱 *what I'm learning next: Idk...*
+- 🔭 *what I'm currently working on: Certifications*
+- 🌱 *what I'm learning next: Security +*
 - ⚡ *a fun fact: persona is peak*
 
 ---
