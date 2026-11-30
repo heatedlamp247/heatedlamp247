@@ -1,0 +1,819 @@
+/* Registering the theme colors lets the browser blend smoothly between them
+   when they change with the video (everything using them blends too). */
+@property --color-primary    { syntax: "<color>"; inherits: true; initial-value: #E8102F; }
+@property --color-secondary  { syntax: "<color>"; inherits: true; initial-value: #6A5ACD; }
+@property --color-background { syntax: "<color>"; inherits: true; initial-value: #1E3FE0; }
+@property --color-surface    { syntax: "<color>"; inherits: true; initial-value: #FFFFFF; }
+@property --color-text       { syntax: "<color>"; inherits: true; initial-value: #000000; }
+
+html {
+  --color-fade: 1.2s; /* how long colors take to blend into the next ones (the whole screen repaints while blending) */
+  transition: --color-primary var(--color-fade) ease, --color-secondary var(--color-fade) ease,
+              --color-background var(--color-fade) ease, --color-surface var(--color-fade) ease,
+              --color-text var(--color-fade) ease;
+}
+
+/* Tokens from the Figma Style Guide */
+:root {
+  --color-primary: #E8102F;
+  --color-secondary: #6A5ACD;
+  --color-background: #1E3FE0; /* labelled "#1E3FEO" in Figma; assumed to be a zero */
+  --color-surface: #FFFFFF;
+  --color-text: #000000;
+  --color-placeholder: #D9D9D9;
+
+  --font: "Sora", system-ui, sans-serif;
+  --h1: 36px;
+  --h2: 24px;
+  --h3: 14px;
+  --h4: 12px;
+
+  /* See-through windows: how much of the window color shows (100% = solid),
+     and how much the background behind is blurred */
+  --window-opacity: 65%;
+  --window-blur: 2px;
+
+  --window-w: 1022px;
+  --window-h: 638px;
+  --bar-h: 36px;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+}
+
+body {
+  font-family: var(--font);
+  font-weight: 600;
+  color: var(--color-text);
+  background: var(--color-background);
+  overflow: hidden;
+}
+
+/* Song background video sits over the background color, under the windows */
+.bg-video {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity .6s ease;
+  pointer-events: none;
+}
+.bg-video.is-visible { opacity: 1; }
+
+/* Floating particles: over the video, under the windows */
+.particles {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* ---------- Glow (follows the current song's theme color) ---------- */
+:root { --glow: color-mix(in srgb, var(--color-primary) 55%, transparent); }
+
+.h1 { text-shadow: 0 0 18px var(--glow); }
+.btn-primary:hover,
+.btn-back:hover { box-shadow: 0 0 16px var(--glow); }
+.icon-btn:hover img,
+.ctrl:hover img { filter: drop-shadow(0 0 8px var(--color-primary)); }
+/* Play button pulses while music is playing */
+#btn-play.is-playing img { animation: glow-pulse 2.4s ease-in-out infinite; }
+
+@keyframes glow-pulse {
+  0%, 100% { filter: drop-shadow(0 0 2px var(--color-primary)); }
+  50%      { filter: drop-shadow(0 0 10px var(--color-primary)); }
+}
+
+/* ---------- Typewriter titles ---------- */
+.tw-char { opacity: 0; }
+.tw-char.is-shown { opacity: 1; }
+.tw-caret { box-shadow: 3px 0 0 currentColor; }
+.tw-caret.is-blinking { animation: caret-blink .8s steps(1) infinite; }
+
+@keyframes caret-blink {
+  50% { box-shadow: none; }
+}
+
+/* ---------- Start-up screen: background image + sound warning ---------- */
+.boot {
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  /* PLACEHOLDER: plain white. To use your image, put it in assets/ and change this to:
+     background: #fff url("assets/boot.jpg") center / cover no-repeat; */
+  background: #fff;
+  color: var(--color-text);
+  text-align: center;
+  transition: opacity .5s ease, visibility .5s;
+}
+.boot.is-done { opacity: 0; visibility: hidden; }
+.boot[hidden] { display: none; }
+
+/* The warning sits on a small window-style card so it's readable over any image */
+.boot__card {
+  width: min(420px, 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 26px 24px;
+  background: var(--color-surface);
+  border: 2px solid var(--color-text);
+  border-radius: 10px;
+  box-shadow: 6px 6px 0 rgba(0, 0, 0, .35);
+}
+.boot__text { line-height: 1.5; opacity: .8; }
+.boot__actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 4px;
+}
+.boot__start { margin-top: 0; animation: glow-pulse 2s ease-in-out infinite; }
+
+/* Mute buttons (start-up screen and Now Playing): show the right icon */
+.mute-btn .icon-muted { display: none; }
+.mute-btn.is-on .icon-sound { display: none; }
+.mute-btn.is-on .icon-muted { display: block; }
+
+.boot__mute {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border: 2px solid var(--color-text);
+  border-radius: 8px;
+  background: var(--color-placeholder);
+  font-size: var(--h3);
+  cursor: pointer;
+}
+.boot__mute.is-on { background: var(--color-text); color: var(--color-surface); }
+.boot__mute:hover { box-shadow: 0 0 12px var(--glow); }
+.boot__mute:focus-visible { outline: 3px solid var(--color-primary); outline-offset: 2px; }
+
+h1, h2, h3, p { margin: 0; font-weight: 600; line-height: normal; }
+.h1 { font-size: var(--h1); }
+.h2 { font-size: var(--h2); }
+.h3 { font-size: var(--h3); }
+.muted { opacity: .7; }
+.nowrap { white-space: nowrap; }
+
+button { font: inherit; color: inherit; }
+
+/* ---------- Desktop + windows ---------- */
+.desktop {
+  position: relative;
+  z-index: 1;
+  width: 100vw;
+  height: 100vh;
+}
+
+.window {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(var(--window-w), 94vw);
+  height: min(calc(var(--window-h) + var(--bar-h)), 90vh);
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  background: var(--color-surface); /* fallback for old browsers */
+  background: color-mix(in srgb, var(--color-surface) var(--window-opacity), transparent);
+  -webkit-backdrop-filter: blur(var(--window-blur));
+  backdrop-filter: blur(var(--window-blur));
+  border: 2px solid var(--color-text);
+  border-radius: 10px;
+  box-shadow: 6px 6px 0 rgba(0, 0, 0, .35);
+  box-shadow: 6px 6px 0 rgba(0, 0, 0, .35), 0 0 36px var(--glow);
+  overflow: hidden;
+}
+.window[hidden] { display: none; }
+.window.is-opening { animation: pop .16s ease-out; }
+
+@keyframes pop {
+  from { opacity: 0; scale: .96; }
+  to   { opacity: 1; scale: 1; }
+}
+
+.window--small  { width: min(520px, 92vw); height: min(320px, 70vh); }
+.window--dialog {
+  width: min(440px, 92vw);
+  height: auto;
+  background: var(--color-surface); /* pop-ups stay solid so Home doesn't show through */
+}
+
+/* Home is hidden while a full window is open, so it doesn't show through */
+.desktop.is-covered #win-main { visibility: hidden; }
+
+.window__bar {
+  flex: none;
+  height: var(--bar-h);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 14px;
+  background: var(--color-secondary);
+  color: var(--color-surface);
+  border-bottom: 2px solid var(--color-text);
+  user-select: none;
+}
+.window__title { font-size: var(--h3); }
+
+/* Back button (Figma "Button" component, Back Button variant) */
+.btn-back {
+  flex: none;
+  width: 126px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  padding: 0 21px 0 5px;
+  border: 2px solid var(--color-text);
+  background: var(--color-placeholder);
+  color: var(--color-text);
+  font-size: var(--h2);
+  cursor: pointer;
+}
+.btn-back img { display: block; flex: none; }
+.btn-back span { flex: 1; text-align: center; }
+.btn-back:hover { filter: brightness(.94); }
+
+.window__body {
+  position: relative;
+  flex: 1;
+  overflow: auto;
+}
+
+.centered {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 24px;
+}
+
+/* ---------- Icon buttons (Figma "Button" component) ---------- */
+.icon-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 6px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--color-text);
+  font-size: var(--h4);
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform .12s ease, background-color .12s ease;
+}
+.icon-btn img { display: block; }
+.icon-btn:hover { transform: translateY(-3px); background: rgba(106, 90, 205, .12); }
+.icon-btn:focus-visible,
+.ctrl:focus-visible,
+.btn-back:focus-visible,
+.btn-primary:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.icon-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 14px;
+}
+.icon-row--small { gap: 26px; }
+.icon-btn--small { width: 80px; }
+
+/* ---------- Main window ---------- */
+.main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding-top: 137px;
+}
+.main__icons {
+  display: flex;
+  align-items: flex-end;
+  gap: 30px;
+  margin-top: 131px; /* the big title is 110px tall, so the icons stay where they were */
+}
+
+/*This is the stlye for the title */
+.main__title {
+  font-size: 80px;      /* same size as before */
+  font-weight: 600;     /* same Sora weight as the rest of the site */
+  line-height: 110px;
+}
+
+/* ---------- About me ---------- */
+.about {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 171px 24px 24px;
+}
+.about__text {
+  max-width: 542px;
+  margin-top: 48px;
+}
+.about .btn-back { margin-top: 40px; }
+
+/* Music & video credits + copyright disclaimer */
+.about__credits {
+  width: 100%;
+  max-width: 760px;
+  margin-top: 40px;
+}
+.about__credits summary {
+  width: fit-content;
+  margin: 0 auto;
+  padding: 6px 14px;
+  border: 2px solid var(--color-text);
+  border-radius: 8px;
+  background: var(--color-placeholder);
+  cursor: pointer;
+}
+.about__credits summary:hover { box-shadow: 0 0 12px var(--glow); }
+.about__credits summary:focus-visible { outline: 3px solid var(--color-primary); outline-offset: 2px; }
+.about__credits-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 10px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+}
+.about__credits-list li {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 10px;
+  border: 2px solid var(--color-text);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--color-surface) 55%, transparent);
+  font-size: var(--h4);
+}
+.about__credits-list strong { color: var(--color-primary); }
+.about__credits-list span { font-size: 11px; opacity: .8; }
+
+/* Links inside credits (e.g. the artist of a background video) */
+.about__credits-list a,
+.np__credits-list a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.about__credits-list a:hover,
+.np__credits-list a:hover { color: var(--color-primary); }
+.about__credits-list a:focus-visible,
+.np__credits-list a:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+.disclaimer {
+  margin-top: 12px;
+  font-size: 11px;
+  line-height: 1.5;
+  opacity: .7;
+}
+/* ---------- Contact ---------- */
+#win-contact .centered { padding-top: 168px; }
+#win-contact .icon-row { margin-top: 76px; }
+#win-contact .btn-back { margin-top: 30px; }
+
+/* ---------- Projects ---------- */
+#win-projects .centered { padding-top: 154px; }
+.projects__heading { margin-top: 20px; }
+.projects__row {
+  margin-top: 12px;
+  min-height: 68px; /* keeps the Figma spacing while a section is empty */
+}
+#win-projects .btn-back { margin-top: 28px; }
+
+/* ---------- Small windows / dialog ---------- */
+.window--small .centered,
+.window--dialog .centered {
+  justify-content: center;
+  gap: 14px;
+  min-height: 100%;
+  padding: 32px 24px;
+}
+
+.btn-primary {
+  margin-top: 6px;
+  padding: 8px 28px;
+  border: 2px solid var(--color-text);
+  border-radius: 8px;
+  background: var(--color-primary);
+  color: var(--color-surface);
+  font-size: var(--h3);
+  cursor: pointer;
+}
+
+/* ---------- Now Playing (bottom-right, always on screen) ---------- */
+.window.now-playing {
+  position: fixed;
+  z-index: 5;
+  top: auto;
+  left: auto;
+  right: 20px;
+  bottom: 20px;
+  width: 320px;
+  height: auto;
+  transform: none;
+}
+.np__toggle {
+  padding: 2px 10px;
+  border: 2px solid currentColor;
+  border-radius: 6px;
+  background: none;
+  font-size: var(--h4);
+  cursor: pointer;
+}
+.np__toggle:hover { box-shadow: 0 0 10px var(--glow); }
+
+/* Shuffle button next to the "Now Playing" title */
+.np__bar-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.np__shuffle {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 22px;
+  padding: 0;
+  border: 2px solid currentColor;
+  border-radius: 6px;
+  background: none;
+  cursor: pointer;
+  opacity: .55;           /* off: dimmed outline */
+  transition: opacity .15s ease, background-color .15s ease, color .15s ease;
+}
+.np__shuffle.is-on {      /* on: filled white with the icon in the title bar color */
+  opacity: 1;
+  background: var(--color-surface);
+  border-color: var(--color-surface);
+  color: var(--color-secondary);
+}
+.np__shuffle:hover { box-shadow: 0 0 10px var(--glow); opacity: 1; }
+.np__shuffle:focus-visible { outline: 3px solid var(--color-primary); outline-offset: 2px; }
+.np__toggle:focus-visible { outline: 3px solid var(--color-primary); outline-offset: 2px; }
+
+.np {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 14px;
+}
+.np__art {
+  flex: none;
+  width: 72px;
+  height: 72px;
+  display: grid;
+  place-items: center;
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--color-placeholder); /* grey box only while showing a number */
+}
+.np__art.has-cover { background: none; }
+.np__cover {
+  display: block;
+  object-fit: cover;
+}
+.np__info { min-width: 0; flex: 1; }
+.np__title {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.np__controls {
+  display: flex;
+  gap: 18px;
+  margin-top: 8px;
+}
+.ctrl {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  cursor: pointer;
+}
+.ctrl img { display: block; }
+/* Progress bar: elapsed time, a straight line, full length */
+.np__progress {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 14px 12px;
+}
+.np__time {
+  flex: none;
+  min-width: 2.6em;
+  font-size: var(--h4);
+  font-variant-numeric: tabular-nums;
+}
+.np__time:last-child { text-align: right; }
+/* Slider style shared by the progress bar and the volume sliders.
+   --slider-fill / --slider-track / --slider-knob can be overridden per slider. */
+.np__seek {
+  --pct: 0%;
+  --slider-fill: var(--color-primary);
+  --slider-track: color-mix(in srgb, var(--color-text) 25%, transparent);
+  --slider-knob: var(--color-primary);
+  flex: 1;
+  height: 14px;          /* taller hit area than the line itself */
+  margin: 0;
+  background: none;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.np__seek::-webkit-slider-runnable-track {
+  height: 3px;
+  border-radius: 2px;
+  background: linear-gradient(to right, var(--slider-fill) var(--pct), var(--slider-track) var(--pct));
+}
+.np__seek::-moz-range-track {
+  height: 3px;
+  border-radius: 2px;
+  background: linear-gradient(to right, var(--slider-fill) var(--pct), var(--slider-track) var(--pct));
+}
+.np__seek::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 10px;
+  height: 10px;
+  margin-top: -3.5px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--slider-knob);
+  box-shadow: 0 0 8px var(--slider-knob);
+}
+.np__seek::-moz-range-thumb {
+  width: 10px;
+  height: 10px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--slider-knob);
+  box-shadow: 0 0 8px var(--slider-knob);
+}
+.np__seek:focus-visible { outline: 3px solid var(--color-primary); outline-offset: 2px; }
+
+/* ---------- Volume ---------- */
+/* Now Playing: the slider slides out beside the speaker button on hover/focus */
+.vol {
+  display: flex;
+  align-items: center;
+}
+.vol__slider {
+  --slider-fill: var(--color-surface);
+  --slider-track: color-mix(in srgb, var(--color-surface) 35%, transparent);
+  --slider-knob: var(--color-surface);
+  flex: none;
+  width: 0;
+  margin-left: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: width .2s ease, margin-left .2s ease, opacity .2s ease;
+}
+.vol:hover .vol__slider,
+.vol:focus-within .vol__slider {
+  width: 46px;
+  margin-left: 6px;
+  opacity: 1;
+  pointer-events: auto;
+}
+.now-playing .window__title { white-space: nowrap; } /* stays on one line when the slider opens */
+/* Phones have no hover: keep just the mute button there */
+@media (hover: none) {
+  .vol__slider { display: none; }
+}
+
+/* Start-up screen: always-visible volume row */
+.boot__volume {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  max-width: 260px;
+  font-size: var(--h4);
+}
+.boot__volume .np__seek { flex: 1; }
+.boot__volume-value { min-width: 2.6em; text-align: right; font-variant-numeric: tabular-nums; }
+
+.np__status {
+  padding: 0 14px 10px;
+  font-size: var(--h4);
+  opacity: .7;
+}
+.np__status:empty { display: none; }
+
+.np__artist {
+  margin-top: 2px;
+  font-size: var(--h4);
+  opacity: .7;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Playlist + credits, opened with the "Playlist" button */
+.np__panel {
+  max-height: 300px;
+  overflow: auto;
+  border-top: 2px solid var(--color-text);
+}
+.np__panel[hidden] { display: none; }
+
+.np__list {
+  margin: 0;
+  padding: 8px;
+  list-style: none;
+  counter-reset: song;
+}
+.np__list li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  counter-increment: song;
+}
+.np__list li::before {
+  content: counter(song) ".";
+  min-width: 1.3em;
+  opacity: .6;
+}
+.np__list li:hover { background: color-mix(in srgb, var(--color-placeholder) 50%, transparent); }
+.np__list li:focus-visible { outline: 3px solid var(--color-primary); outline-offset: -1px; }
+
+/* The song that's playing: grey bar that slides in, title in the theme color */
+.np__list li.is-current {
+  background: linear-gradient(var(--color-placeholder), var(--color-placeholder)) left / 100% 100% no-repeat;
+  animation: bar-in .4s ease-out;
+}
+.np__list li.is-current .np__song-title { color: var(--color-primary); }
+
+@keyframes bar-in {
+  from { background-size: 0% 100%; }
+  to   { background-size: 100% 100%; }
+}
+
+.np__song {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.np__song-title,
+.np__song-artist {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.np__song-artist { font-size: 11px; opacity: .65; }
+
+/* Little equalizer bars next to the current song; they bounce while it plays */
+.eq {
+  display: none;
+  align-items: flex-end;
+  gap: 2px;
+  height: 14px;
+  flex: none;
+}
+.np__list li.is-current .eq { display: flex; }
+.eq i {
+  width: 3px;
+  height: 35%;
+  border-radius: 1px;
+  background: var(--color-primary);
+}
+.np__list.is-playing li.is-current .eq i { animation: eq-bounce .9s ease-in-out infinite; }
+.np__list.is-playing li.is-current .eq i:nth-child(2) { animation-delay: -.3s; }
+.np__list.is-playing li.is-current .eq i:nth-child(3) { animation-delay: -.6s; }
+
+@keyframes eq-bounce {
+  0%, 100% { height: 25%; }
+  50%      { height: 100%; }
+}
+
+/* Credits */
+.np__credits {
+  padding: 4px 16px 12px;
+  font-size: var(--h4);
+}
+.np__credits summary { cursor: pointer; opacity: .8; }
+.np__credits summary:focus-visible { outline: 3px solid var(--color-primary); outline-offset: 2px; }
+.np__credits-list {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.np__credits-list li {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 8px;
+}
+.np__credits-list span { font-size: 11px; opacity: .75; }
+.np__credits-note { font-size: 11px; opacity: .6; }
+
+/* ---------- Small screens ---------- */
+@media (max-width: 760px), (max-height: 600px) {
+  .main { padding-top: 48px; }
+  .main__icons { flex-wrap: wrap; justify-content: center; margin-top: 64px; }
+  .about { padding-top: 180px; }
+  #win-contact .centered,
+  #win-projects .centered { padding-top: 56px; }
+}
+
+/* Phones: Now Playing stretches along the bottom; windows sit above it */
+@media (max-width: 760px) {
+  .window.now-playing {
+    right: 8px;
+    left: 8px;
+    bottom: 8px;
+    width: auto;
+  }
+  /* Slightly smaller Now Playing on phones */
+  .now-playing .window__bar { height: 30px; padding: 0 10px; }
+  .now-playing .window__title { font-size: var(--h4); }
+  .np__bar-left { gap: 8px; }
+  .np__shuffle { width: 22px; height: 19px; }
+  .np__shuffle svg { width: 13px; height: 13px; }
+  .np__toggle { padding: 1px 8px; font-size: 11px; }
+  .np { gap: 10px; padding: 6px 10px; }
+  .np__art { width: 44px; height: 44px; }
+  .np__cover { width: 44px; height: 44px; }
+  .np__art #album-num { font-size: var(--h3); }
+  .np__title { font-size: 13px; }
+  .np__artist { font-size: 11px; }
+  .np__controls { gap: 14px; margin-top: 4px; }
+  .now-playing .ctrl,
+  .now-playing .ctrl img { width: 26px; height: 26px; }
+  .np__progress { gap: 8px; padding: 0 10px 8px; }
+  .np__time { font-size: 11px; }
+  .window:not(.now-playing):not(.window--dialog) {
+    top: 10px;
+    transform: translateX(-50%);
+    height: calc(100vh - 150px);
+    height: calc(100dvh - 150px);
+  }
+}
+
+/* ---------- Phones in landscape: ask to rotate back to portrait ---------- */
+.rotate-notice { display: none; }
+
+@media (orientation: landscape) and (pointer: coarse) and (max-height: 500px) {
+  .desktop, .now-playing, .boot { display: none; }
+  .rotate-notice {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    padding: 24px;
+    background: var(--color-background);
+    color: var(--color-surface);
+    text-align: center;
+  }
+  .rotate-notice__phone {
+    width: 34px;
+    height: 58px;
+    border: 3px solid currentColor;
+    border-radius: 7px;
+    animation: rotate-hint 2s ease-in-out infinite;
+  }
+}
+
+@keyframes rotate-hint {
+  0%, 30%   { transform: rotate(-90deg); }
+  60%, 100% { transform: rotate(0deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .window.is-opening, .rotate-notice__phone, #btn-play.is-playing img,
+  .boot__start, .tw-caret.is-blinking, .np__list li.is-current,
+  .np__list.is-playing li.is-current .eq i { animation: none; }
+  .eq i { height: 60%; }
+  html, .bg-video, .boot { transition: none; }
+  .icon-btn { transition: none; }
+}

@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Website Portfolio</title>
+  <!-- Tab icon: a frame from the first song's background video (Aigis), cropped square -->
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Font: Sora (the whole site, including the "Jared" title).
+       To add a font, add "&family=Font+Name" to this ONE link; don't replace it. -->
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=3">
+</head>
+<body>
+  <!-- Background video for the song that's playing (set from SONGS in script.js) -->
+  <video class="bg-video" id="bg-video" muted loop playsinline aria-hidden="true"></video>
+
+  <!-- Floating particles over the background, under the windows -->
+  <canvas class="particles" id="particles" aria-hidden="true"></canvas>
+  <!-- Boot screen (placeholder design). Clicking it also starts the music,
+       since browsers need a click before a page can play sound. -->
+  <div class="boot" id="boot" role="dialog" aria-modal="true" aria-labelledby="boot-title" aria-describedby="boot-text">
+    <div class="boot__card">
+      <p class="h2" id="boot-title">Sound Warning</p>
+      <p class="h3 boot__text" id="boot-text">This site plays music. Mute it below if you'd rather browse quietly. You can change it anytime from Now Playing.</p>
+      <div class="boot__actions">
+        <button class="mute-btn boot__mute" aria-pressed="false" aria-label="Mute" title="Sound: on">
+          <svg class="icon-sound" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 8a5 5 0 0 1 0 8"/><path d="M17.7 5a9 9 0 0 1 0 14"/><path d="M6 15h-2a1 1 0 0 1 -1 -1v-4a1 1 0 0 1 1 -1h2l3.5 -4.5a.8 .8 0 0 1 1.5 .5v14a.8 .8 0 0 1 -1.5 .5l-3.5 -4.5"/></svg>
+          <svg class="icon-muted" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15h-2a1 1 0 0 1 -1 -1v-4a1 1 0 0 1 1 -1h2l3.5 -4.5a.8 .8 0 0 1 1.5 .5v14a.8 .8 0 0 1 -1.5 .5l-3.5 -4.5"/><path d="M16 10l4 4m0 -4l-4 4"/></svg>
+          <span class="mute-btn__label">Sound on</span>
+        </button>
+        <button class="btn-primary boot__start" id="boot-start">Enter</button>
+      </div>
+      <label class="boot__volume">
+        <span>Volume</span>
+        <input class="np__seek vol-slider" type="range" min="0" max="100" step="1" value="80" aria-label="Volume">
+        <span class="boot__volume-value vol-value">80%</span>
+      </label>
+    </div>
+  </div>
+
+  <!-- Shown instead of the site when a phone is turned sideways -->
+  <div class="rotate-notice" role="alert">
+    <div class="rotate-notice__phone" aria-hidden="true"></div>
+    <p class="h2">Please rotate your phone</p>
+    <p class="h3">This site works in portrait mode.</p>
+  </div>
+
+  <main class="desktop" id="desktop">
+
+    <!-- Main window -->
+    <section class="window window--main is-open" id="win-main" aria-labelledby="main-title">
+      <header class="window__bar">
+        <span class="window__title">Home</span>
+      </header>
+      <div class="window__body main">
+        <!-- Name typed out letter by letter when Enter is clicked (typewriter, like the other titles) -->
+        <h1 class="h1 main__title" id="main-title" data-typewriter>Jared</h1>
+        <nav class="main__icons" aria-label="Apps">
+          <button class="icon-btn" data-open="win-about">
+            <img src="assets/icons/icon-about.svg" width="62" height="62" alt="">
+            <span>About</span>
+          </button>
+          <button class="icon-btn" data-open="win-contact">
+            <img src="assets/icons/icon-contact.svg" width="75" height="58" alt="">
+            <span>Contact me</span>
+          </button>
+          <button class="icon-btn" data-open="win-projects">
+            <img src="assets/icons/icon-projects.svg" width="72.624" height="58.7917" alt="">
+            <span>Projects</span>
+          </button>
+          <button class="icon-btn" data-open="win-resume">
+            <img src="assets/icons/icon-resume.svg" width="51.4127" height="63.8768" alt="">
+            <span>Resume</span>
+          </button>
+        </nav>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section class="window" id="win-about" aria-labelledby="about-title" hidden>
+      <header class="window__bar">
+        <span class="window__title">About</span>
+      </header>
+      <div class="window__body about">
+        <h2 class="h1" id="about-title" data-typewriter>About</h2>
+        <p class="h2 about__text">I'm Jared, a computer engineering student currently enrolled at [redacted] to complete my general education credits. Check out some of my work in the Projects section as well as my github, and see my skills on the Resume tab.</p>
+        <details class="about__credits">
+          <summary class="h3">Music &amp; Video Credits</summary>
+          <!-- Filled in from SONGS in script.js (same as the playlist's Credits) -->
+          <ul class="about__credits-list" id="about-credits-list"></ul>
+          <p class="disclaimer">All songs, music videos and artwork belong to their respective owners and creators. This is a personal, non-commercial fan site and no ownership is claimed. If you own any of this content and would like it credited differently or removed, please get in touch through the Contact page.</p>
+        </details>        <button class="btn-back window__back">
+          <img src="assets/icons/icon-back.svg" width="24" height="24" alt="">
+          <span>Back</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Contact me -->
+    <section class="window" id="win-contact" aria-labelledby="contact-title" hidden>
+      <header class="window__bar">
+        <span class="window__title">Contact me</span>
+      </header>
+      <div class="window__body centered">
+        <h2 class="h1" id="contact-title" data-typewriter>Contacts</h2>
+        <div class="icon-row">
+          <a class="icon-btn" id="link-instagram" href="#" target="_blank" rel="noopener">
+            <img src="assets/icons/icon-instagram.svg" width="68.25" height="68.25" alt="">
+            <span>Instagram</span>
+          </a>
+          <a class="icon-btn" id="link-github" href="#" target="_blank" rel="noopener">
+            <img src="assets/icons/icon-github.svg" width="68" height="73" alt="">
+            <span>Github</span>
+          </a>
+          <a class="icon-btn" id="link-email" href="#" target="_blank" rel="noopener">
+            <img src="assets/icons/icon-email.svg" width="77.5" height="62.1539" alt="">
+            <span>Email</span>
+          </a>
+        </div>
+        <button class="btn-back window__back">
+          <img src="assets/icons/icon-back.svg" width="24" height="24" alt="">
+          <span>Back</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section class="window" id="win-projects" aria-labelledby="projects-title" hidden>
+      <header class="window__bar">
+        <span class="window__title">Projects</span>
+      </header>
+      <div class="window__body centered">
+        <h2 class="h1" id="projects-title" data-typewriter>Projects</h2>
+        <h3 class="h3 projects__heading">Long-Term Projects</h3>
+        <div class="icon-row icon-row--small projects__row">
+          <a class="icon-btn icon-btn--small" id="link-portfolio" href="#" target="_blank" rel="noopener">
+            <img src="assets/icons/icon-folder.svg" width="50" height="42.5" alt="">
+            <span>Website Portfolio</span>
+          </a>
+        </div>
+        <h3 class="h3 projects__heading">Short-Term Projects</h3>
+        <div class="icon-row icon-row--small projects__row">
+          <a class="icon-btn icon-btn--small" id="link-ad" href="#" target="_blank" rel="noopener">
+            <img src="assets/icons/icon-folder.svg" width="50" height="42.5" alt="">
+            <span>Active Directory</span>
+          </a>
+          <a class="icon-btn icon-btn--small" id="link-samba" href="#" target="_blank" rel="noopener">
+            <img src="assets/icons/icon-folder.svg" width="50" height="42.5" alt="">
+            <span><span class="nowrap">Samba-File</span> Share</span>
+          </a>
+        </div>
+        <button class="btn-back window__back">
+          <img src="assets/icons/icon-back.svg" width="24" height="24" alt="">
+          <span>Back</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Resume: pop-up saying it isn't available -->
+    <section class="window window--dialog" id="win-resume" role="alertdialog" aria-labelledby="resume-title" hidden>
+      <header class="window__bar">
+        <span class="window__title">Resume</span>
+      </header>
+      <div class="window__body centered">
+        <h2 class="h2" id="resume-title">Resume not available</h2>
+        <p class="h3 muted">Check back at a later date.</p>
+        <button class="btn-primary window__ok">OK</button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Now Playing: always on screen, bottom-right -->
+  <aside class="window now-playing" id="now-playing" aria-label="Now playing">
+    <header class="window__bar">
+      <span class="np__bar-left">
+        <span class="window__title">Now Playing</span>
+        <!-- Shuffle (on by default); icon: Tabler "arrows-shuffle" -->
+        <button class="np__shuffle is-on" id="btn-shuffle" aria-pressed="true" aria-label="Shuffle" title="Shuffle: on">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 4l3 3l-3 3"/><path d="M18 20l3 -3l-3 -3"/>
+            <path d="M3 7h3a5 5 0 0 1 5 5a5 5 0 0 0 5 5h5"/>
+            <path d="M21 7h-5a4.978 4.978 0 0 0 -3 1m-4 8a4.984 4.984 0 0 1 -3 1h-3"/>
+          </svg>
+        </button>
+        <!-- Mute (icons: Tabler "volume" / "volume-3"); hover it for the volume slider -->
+        <span class="vol">
+        <button class="np__shuffle mute-btn" aria-pressed="false" aria-label="Mute" title="Sound: on">
+          <svg class="icon-sound" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 8a5 5 0 0 1 0 8"/><path d="M17.7 5a9 9 0 0 1 0 14"/><path d="M6 15h-2a1 1 0 0 1 -1 -1v-4a1 1 0 0 1 1 -1h2l3.5 -4.5a.8 .8 0 0 1 1.5 .5v14a.8 .8 0 0 1 -1.5 .5l-3.5 -4.5"/></svg>
+          <svg class="icon-muted" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15h-2a1 1 0 0 1 -1 -1v-4a1 1 0 0 1 1 -1h2l3.5 -4.5a.8 .8 0 0 1 1.5 .5v14a.8 .8 0 0 1 -1.5 .5l-3.5 -4.5"/><path d="M16 10l4 4m0 -4l-4 4"/></svg>
+        </button>
+        <input class="np__seek vol__slider vol-slider" type="range" min="0" max="100" step="1" value="80" aria-label="Volume">
+        </span>
+      </span>
+      <button class="np__toggle" id="btn-playlist" aria-expanded="false" aria-controls="np-panel">Playlist</button>
+    </header>
+    <div class="np">
+      <!-- Album cover: shows the song's `art` image, or its number until there is one -->
+      <div class="np__art" id="album-art">
+        <img class="np__cover" id="album-cover" width="72" height="72" alt="" hidden>
+        <span class="h2" id="album-num" aria-hidden="true"></span>
+      </div>
+      <div class="np__info">
+        <p class="np__title h3" id="np-title"></p>
+        <p class="np__artist" id="np-artist"></p>
+        <div class="np__controls">
+          <button class="ctrl" id="btn-prev" aria-label="Previous song">
+            <img src="assets/icons/icon-skip-left.svg" width="32" height="32" alt="">
+          </button>
+          <button class="ctrl" id="btn-play" aria-label="Play">
+            <img id="play-icon" src="assets/icons/icon-play.svg" width="32" height="32" alt="">
+          </button>
+          <button class="ctrl" id="btn-next" aria-label="Next song">
+            <img src="assets/icons/icon-skip-right.svg" width="32" height="32" alt="">
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="np__progress">
+      <span class="np__time" id="np-elapsed">0:00</span>
+      <input class="np__seek" id="np-seek" type="range" min="0" max="0" step="0.1" value="0" aria-label="Song position">
+      <span class="np__time" id="np-duration">0:00</span>
+    </div>
+    <p class="np__status" id="music-status" aria-live="polite"></p>
+    <div class="np__panel" id="np-panel" hidden>
+      <ol class="np__list h3" id="playlist"></ol>
+      <details class="np__credits">
+        <summary>Credits</summary>
+        <ul class="np__credits-list" id="credits-list"></ul>
+        <p class="np__credits-note disclaimer">All songs, music videos and artwork belong to their respective owners and creators. This is a personal, non-commercial fan site and no ownership is claimed. If you own any of this content and would like it credited differently or removed, please get in touch through the Contact page.</p>
+      </details>
+    </div>
+    <audio id="audio" preload="metadata"></audio>
+  </aside>
+  <script src="script.js?v=3"></script></body>
+</html>
