@@ -48,6 +48,7 @@ My personal site is set up to have a **main window** act as the menu for the oth
 - 🧱 **Plain HTML, CSS & JavaScript**, no frameworks 
 - 🐍 **Python test server** (`serve.py`) that supports skipping around in audio and video
 - ⚡ **PowerShell scripts** (`add-song.ps1` / `remove-song.ps1`) to add or remove songs in one step (uses ffmpeg to prep videos)
+- 🗂️ **PowerShell scripts** (`add-project.ps1` / `remove-project.ps1`) to add or remove projects in one step, in either the long-term or short-term row (the row re-aligns itself)
 - 🔤 Font: [Sora](https://fonts.google.com/specimen/Sora)
 
 </td>

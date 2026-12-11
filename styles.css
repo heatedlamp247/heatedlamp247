@@ -399,7 +399,15 @@ button { font: inherit; color: inherit; }
 .projects__row {
   margin-top: 12px;
   min-height: 68px; /* keeps the Figma spacing while a section is empty */
+  flex: none;       /* don't squash the rows when there isn't room; the window scrolls */
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start; /* folders line up even if some names take more lines */
+  /* --per-row is set in script.js; each folder is 80px wide with a 26px gap */
+  max-width: min(100%, calc(var(--per-row, 6) * 106px - 26px));
 }
+.projects__row .icon-btn { padding: 6px 0; } /* names can use the full 80px */
+.projects__row .icon-btn span { max-width: 100%; overflow-wrap: break-word; }
 #win-projects .btn-back { margin-top: 28px; }
 
 /* ---------- Small windows / dialog ---------- */

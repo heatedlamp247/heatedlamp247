@@ -13,7 +13,7 @@
   <!-- Font: Sora (the whole site, including the "Jared" title).
        To add a font, add "&family=Font+Name" to this ONE link; don't replace it. -->
   <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=3">
+  <link rel="stylesheet" href="styles.css?v=4">
 </head>
 <body>
   <!-- Background video for the song that's playing (set from SONGS in script.js) -->
@@ -137,23 +137,10 @@
       <div class="window__body centered">
         <h2 class="h1" id="projects-title" data-typewriter>Projects</h2>
         <h3 class="h3 projects__heading">Long-Term Projects</h3>
-        <div class="icon-row icon-row--small projects__row">
-          <a class="icon-btn icon-btn--small" id="link-portfolio" href="#" target="_blank" rel="noopener">
-            <img src="assets/icons/icon-folder.svg" width="50" height="42.5" alt="">
-            <span>Website Portfolio</span>
-          </a>
-        </div>
+        <!-- Both rows are filled in from PROJECTS in script.js (add-project.ps1 / remove-project.ps1) -->
+        <div class="icon-row icon-row--small projects__row" id="projects-long"></div>
         <h3 class="h3 projects__heading">Short-Term Projects</h3>
-        <div class="icon-row icon-row--small projects__row">
-          <a class="icon-btn icon-btn--small" id="link-ad" href="#" target="_blank" rel="noopener">
-            <img src="assets/icons/icon-folder.svg" width="50" height="42.5" alt="">
-            <span>Active Directory</span>
-          </a>
-          <a class="icon-btn icon-btn--small" id="link-samba" href="#" target="_blank" rel="noopener">
-            <img src="assets/icons/icon-folder.svg" width="50" height="42.5" alt="">
-            <span><span class="nowrap">Samba-File</span> Share</span>
-          </a>
-        </div>
+        <div class="icon-row icon-row--small projects__row" id="projects-short"></div>
         <button class="btn-back window__back">
           <img src="assets/icons/icon-back.svg" width="24" height="24" alt="">
           <span>Back</span>
@@ -237,5 +224,5 @@
     </div>
     <audio id="audio" preload="metadata"></audio>
   </aside>
-  <script src="script.js?v=3"></script></body>
+  <script src="script.js?v=5"></script></body>
 </html>

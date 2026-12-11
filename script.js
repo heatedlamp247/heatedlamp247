@@ -6,12 +6,19 @@ const CONTACTS = {
   email: "https://mail.google.com/mail/u/0/?fs=1&to=ree616916@gmail.com&tf=cm",
 };
 
-// Project folders link to their GitHub repos.
+// Project folders, in the order they're shown: project("Name under the folder", "link").
+// add-project.ps1 and remove-project.ps1 edit these lists for you (keep one project per line).
 const PROJECTS = {
-  activeDirectory: "https://github.com/heatedlamp247/activedir",
-  sambaFileShare: "https://github.com/heatedlamp247/Samba-file-share",
-  websitePortfolio: "https://github.com/heatedlamp247/heatedlamp247",
+  longTerm: [
+    project("Website Portfolio", "https://github.com/heatedlamp247/heatedlamp247"),
+  ],
+  shortTerm: [
+    project("Active Directory", "https://github.com/heatedlamp247/activedir"),
+    project("Samba-File Share", "https://github.com/heatedlamp247/Samba-file-share"),
+    project("Sunshine Display", "https://github.com/heatedlamp247/sunshine-display"),
+  ],
 };
+function project(name, url) { return { name, url }; }
 
 // Put audio files in assets/music/ and list them here. Optional per song:
 //   art:   album cover image (put it in assets/covers/), shown in the grey box.
@@ -181,9 +188,28 @@ function typeTitle(el) {
 document.getElementById("link-instagram").href = CONTACTS.instagram;
 document.getElementById("link-github").href = CONTACTS.github;
 document.getElementById("link-email").href = CONTACTS.email;
-document.getElementById("link-ad").href = PROJECTS.activeDirectory;
-document.getElementById("link-samba").href = PROJECTS.sambaFileShare;
-document.getElementById("link-portfolio").href = PROJECTS.websitePortfolio;
+
+// ---------- Projects ----------
+const MAX_PER_ROW = 6; // more projects than this wrap onto evenly filled lines
+
+function fillProjects(row, projects) {
+  // e.g. 8 projects become two lines of 4 rather than 6 + 2
+  const lines = Math.ceil(projects.length / MAX_PER_ROW) || 1;
+  row.style.setProperty("--per-row", Math.ceil(projects.length / lines) || 1);
+  projects.forEach(({ name, url }) => {
+    const a = document.createElement("a");
+    a.className = "icon-btn icon-btn--small";
+    a.href = url;
+    a.target = "_blank";
+    a.rel = "noopener";
+    a.innerHTML = `<img src="assets/icons/icon-folder.svg" width="50" height="42.5" alt=""><span></span>`;
+    // The invisible ⁠ stops the line breaking at a hyphen, so "Samba-File" stays together
+    a.querySelector("span").textContent = name.replace(/-/g, "-⁠");
+    row.appendChild(a);
+  });
+}
+fillProjects(document.getElementById("projects-long"), PROJECTS.longTerm);
+fillProjects(document.getElementById("projects-short"), PROJECTS.shortTerm);
 
 // ---------- Window manager ----------
 let topZ = 10;

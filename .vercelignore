@@ -1,3 +1,5 @@
 serve.py
 add-song.ps1
 remove-song.ps1
+add-project.ps1
+remove-project.ps1
