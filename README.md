@@ -82,6 +82,7 @@ Then open **http://localhost:8000**. To test on a phone on the same Wi-Fi, use `
 | 💻 | **[Active Directory Home Lab](https://github.com/heatedlamp247/activedir)** | A virtual Windows domain with a domain controller and client, DHCP/DNS/NAT, and 1,000 users created by script | Windows Server 2019 · Windows 10 · VirtualBox · PowerShell |
 | 🗃️ | **[Samba File Share](https://github.com/heatedlamp247/Samba-file-share)** | Sharing files between Ubuntu Server and a Windows client on an internal network, with edits syncing both ways | Ubuntu Server · Samba · SSH · VirtualBox |
 | 🌐 | **[Portfolio Website](https://github.com/heatedlamp247/heatedlamp247)** | (This repo) A personal portfolio site with a music player | HTML · CSS · JavaScript |
+| 🖥️ | **[Sunshine Display](https://github.com/heatedlamp247/sunshine-display)** | Self Hosting PC streaming platform |PowerShell |
 
 ---
 
