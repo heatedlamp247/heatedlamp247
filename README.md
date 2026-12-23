@@ -4,10 +4,9 @@
 
 **Computer engineering student at {redacted}**
 
-[![GitHub](https://img.shields.io/badge/GitHub-heatedlamp247-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/heatedlamp247)
-[![Instagram](https://img.shields.io/badge/Instagram-jaredo__o-E4405F?style=for-the-badge&logo=instagram&logoColor=white)](https://www.instagram.com/jaredo__o/)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-jaredoo-0A66C2?style=for-the-badge&logoColor=white&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0iI2ZmZiI%2BPHBhdGggZD0iTTUgMy41YTIuNSAyLjUgMCAxIDEgMCA1IDIuNSAyLjUgMCAwIDEgMC01ek0zIDloNHYxMkgzek05IDloMy44djEuN2MuNi0xIDEuOS0yIDMuOS0yIDQgMCA0LjggMi42IDQuOCA2VjIxaC00di01LjZjMC0xLjQgMC0zLjEtMS45LTMuMVMxMyAxMy44IDEzIDE1LjMwMFYyMUg5eiIvPjwvc3ZnPg%3D%3D)](https://www.linkedin.com/in/jaredoo/)
 [![Website](https://img.shields.io/badge/Website-Visit-E8102F?style=for-the-badge&logo=googlechrome&logoColor=white)](https://jareds-portfolio-website.vercel.app/)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-jaredoo-0A66C2?style=for-the-badge&logoColor=white&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0iI2ZmZiI%2BPHBhdGggZD0iTTUgMy41YTIuNSAyLjUgMCAxIDEgMCA1IDIuNSAyLjUgMCAwIDEgMC01ek0zIDloNHYxMkgzek05IDloMy44djEuN2MuNi0xIDEuOS0yIDMuOS0yIDQgMCA0LjggMi42IDQuOCA2VjIxaC00di01LjZjMC0xLjQgMC0zLjEtMS45LTMuMVMxMyAxMy44IDEzIDE1LjMwMFYyMUg5eiIvPjwvc3ZnPg%3D%3D)](https://www.linkedin.com/in/jaredoo/)
+[![Instagram](https://img.shields.io/badge/Instagram-jaredo__o-E4405F?style=for-the-badge&logo=instagram&logoColor=white)](https://www.instagram.com/jaredo__o/)
 
 </div>
 

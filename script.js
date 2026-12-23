@@ -1,6 +1,7 @@
 // ===== Fill these in =====
 const CONTACTS = {
   instagram: "https://www.instagram.com/jaredo__o/",
+  linkedin: "https://www.linkedin.com/in/jaredoo/",
   github: "https://github.com/heatedlamp247",
   // Opens a Gmail compose window addressed to you
   email: "https://mail.google.com/mail/u/0/?fs=1&to=ree616916@gmail.com&tf=cm",
@@ -186,6 +187,7 @@ function typeTitle(el) {
 
 // ---------- Contacts ----------
 document.getElementById("link-instagram").href = CONTACTS.instagram;
+document.getElementById("link-linkedin").href = CONTACTS.linkedin;
 document.getElementById("link-github").href = CONTACTS.github;
 document.getElementById("link-email").href = CONTACTS.email;
 

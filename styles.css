@@ -748,6 +748,7 @@ button { font: inherit; color: inherit; }
   .about { padding-top: 180px; }
   #win-contact .centered,
   #win-projects .centered { padding-top: 56px; }
+  #win-contact .icon-row { flex-wrap: wrap; justify-content: center; }
 }
 
 /* Phones: Now Playing stretches along the bottom; windows sit above it */
